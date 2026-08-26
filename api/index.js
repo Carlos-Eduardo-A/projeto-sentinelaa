@@ -8,10 +8,12 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+// Servir o frontend
 app.use(express.static(path.join(__dirname, "../frontend")));
 
 const DB_FILE = path.join(__dirname, "db.json");
 
+// LER BANCO DE DADOS
 function readDB() {
   if (!fs.existsSync(DB_FILE)) {
     return {
@@ -22,9 +24,10 @@ function readDB() {
     };
   }
 
-  return JSON.parse(fs.readFileSync(DB_FILE));
+  return JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
 }
 
+// ESCREVER BANCO DE DADOS
 function writeDB(data) {
   fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
 }
@@ -33,9 +36,10 @@ function writeDB(data) {
 app.post("/login", (req, res) => {
   const db = readDB();
 
-  const user = db.usuarios.find(u =>
-    u.usuario === req.body.usuario &&
-    u.senha === req.body.senha
+  const user = db.usuarios.find(
+    (u) =>
+      u.usuario === req.body.usuario &&
+      u.senha === req.body.senha
   );
 
   if (!user) {
@@ -104,9 +108,7 @@ app.get("/triagens", (req, res) => {
   res.json(db.triagens);
 });
 
-// IMPLEMENTADO: rota com lista fixa de medicações
-// A lógica da TV foi implementada nas páginas de triagem, médico e na tela da TV,
-// com o backend responsável por receber e retornar as chamadas em tempo real.
+// LISTA DE MEDICAÇÕES
 app.get("/lista-medicacoes", (req, res) => {
   res.json([
     "Dipirona",
@@ -141,11 +143,20 @@ app.post("/consulta", (req, res) => {
   res.json(consulta);
 });
 
-// MEDICAÇÕES
+// MEDICAÇÕES / CONSULTAS
 app.get("/medicacoes", (req, res) => {
   const db = readDB();
   res.json(db.consultas);
 });
 
-// START
-module.exports = app;
+// ROTA PRINCIPAL
+app.get("/", (req, res) => {
+  res.send("Servidor do Projeto Sentinela funcionando!");
+});
+
+// INICIAR SERVIDOR
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+});
