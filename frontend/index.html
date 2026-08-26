@@ -1,35 +1,379 @@
 <!DOCTYPE html>
-<html>
-<head>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="container">
-  <h2>🏥 Sistema Hospitalar</h2>
-  <input id="usuario" placeholder="Usuário">
-  <input id="senha" type="password" placeholder="Senha">
-  <button onclick="login()">Entrar</button>
-</div>
+<html lang="pt-BR">
 
-<script>
-function login() {
-  fetch("login", {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({
-      usuario: usuario.value,
-      senha: senha.value
-    })
-  })
-  .then(r => r.json())
-    
-  .then(data => {
-    if(data.tipo === "triagem") location.href = "triagem.html";
-    if(data.tipo === "medico") location.href = "medico.html";
-    if(data.tipo === "atendimento") location.href = 
-      "atendimento.html";
-  });
-}
-</script>
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sistema Hospitalar</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+
+      font-family: "Segoe UI", Arial, sans-serif;
+
+      background:
+        linear-gradient(
+          135deg,
+          #e8f5f7 0%,
+          #d5edf2 45%,
+          #f7fbfc 100%
+        );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: #173f52;
+
+      overflow: hidden;
+    }
+
+    /* Elementos decorativos do fundo */
+
+    body::before {
+      content: "+";
+
+      position: fixed;
+
+      left: 7%;
+      top: 8%;
+
+      font-size: 170px;
+      font-weight: 200;
+
+      color: rgba(12, 130, 146, 0.05);
+
+      z-index: 0;
+    }
+
+    body::after {
+      content: "+";
+
+      position: fixed;
+
+      right: 7%;
+      bottom: 0;
+
+      font-size: 200px;
+      font-weight: 200;
+
+      color: rgba(12, 130, 146, 0.05);
+
+      z-index: 0;
+    }
+
+    /* Cartão principal */
+
+    .container {
+
+      position: relative;
+
+      z-index: 1;
+
+      width: 390px;
+
+      padding: 42px 38px;
+
+      background: rgba(255, 255, 255, 0.97);
+
+      border: 1px solid rgba(255, 255, 255, 0.9);
+
+      border-radius: 18px;
+
+      box-shadow:
+        0 25px 60px rgba(29, 82, 100, 0.15),
+        0 5px 15px rgba(29, 82, 100, 0.08);
+
+      text-align: center;
+    }
+
+    /* Símbolo hospitalar */
+
+    .container::before {
+
+      content: "✚";
+
+      width: 70px;
+      height: 70px;
+
+      margin: 0 auto 20px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: linear-gradient(
+        135deg,
+        #0c8292,
+        #086579
+      );
+
+      color: white;
+
+      font-size: 32px;
+
+      font-weight: bold;
+
+      box-shadow:
+        0 10px 25px rgba(12, 130, 146, 0.25);
+    }
+
+    /* Título */
+
+    h2 {
+
+      color: #16445a;
+
+      font-size: 26px;
+
+      font-weight: 700;
+
+      margin-bottom: 8px;
+    }
+
+    /* Subtítulo */
+
+    h2::after {
+
+      content: "Atendimento e Gestão Hospitalar";
+
+      display: block;
+
+      margin-top: 8px;
+
+      color: #7b919b;
+
+      font-size: 13px;
+
+      font-weight: 400;
+    }
+
+    /* Campos */
+
+    input {
+
+      width: 100%;
+
+      height: 50px;
+
+      margin-top: 14px;
+
+      padding: 0 16px;
+
+      border: 1px solid #d5e2e7;
+
+      border-radius: 9px;
+
+      background: #f8fbfc;
+
+      color: #244958;
+
+      font-size: 14px;
+
+      outline: none;
+
+      transition: all 0.2s ease;
+    }
+
+    input::placeholder {
+
+      color: #91a4ad;
+    }
+
+    input:hover {
+
+      border-color: #b9d2da;
+    }
+
+    input:focus {
+
+      border-color: #1594a3;
+
+      background: #ffffff;
+
+      box-shadow:
+        0 0 0 3px rgba(21, 148, 163, 0.10);
+    }
+
+    /* Botão */
+
+    button {
+
+      width: 100%;
+
+      height: 50px;
+
+      margin-top: 22px;
+
+      border: none;
+
+      border-radius: 9px;
+
+      background: linear-gradient(
+        135deg,
+        #0c8292,
+        #086579
+      );
+
+      color: white;
+
+      font-size: 15px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 8px 18px rgba(12, 130, 146, 0.22);
+
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+
+      background: linear-gradient(
+        135deg,
+        #096f7d,
+        #075667
+      );
+
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 12px 24px rgba(12, 130, 146, 0.28);
+    }
+
+    button:active {
+
+      transform: translateY(0);
+
+      box-shadow:
+        0 5px 12px rgba(12, 130, 146, 0.20);
+    }
+
+    /* Indicador de segurança */
+
+    .container::after {
+
+      content: "●  Sistema seguro";
+
+      display: block;
+
+      margin-top: 22px;
+
+      color: #73909b;
+
+      font-size: 11px;
+    }
+
+    /* Responsividade */
+
+    @media (max-width: 500px) {
+
+      body {
+        padding: 20px;
+      }
+
+      .container {
+
+        width: 100%;
+
+        max-width: 390px;
+
+        padding: 35px 25px;
+      }
+
+      h2 {
+
+        font-size: 23px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h2>🏥 Sistema Hospitalar</h2>
+
+    <input
+      id="usuario"
+      placeholder="Usuário"
+    >
+
+    <input
+      id="senha"
+      type="password"
+      placeholder="Senha"
+    >
+
+    <button onclick="login()">
+      Entrar
+    </button>
+
+  </div>
+
+
+  <script>
+
+    function login() {
+
+      fetch("login", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+
+          usuario: usuario.value,
+
+          senha: senha.value
+
+        })
+
+      })
+
+      .then(r => r.json())
+
+      .then(data => {
+
+        if(data.tipo === "triagem")
+          location.href = "triagem.html";
+
+        if(data.tipo === "medico")
+          location.href = "medico.html";
+
+        if(data.tipo === "atendimento")
+          location.href = "atendimento.html";
+
+      });
+
+    }
+
+  </script>
+
 </body>
+
 </html>
